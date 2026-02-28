@@ -17,6 +17,11 @@ This is a starter scaffold for a quant analysis platform focused on:
 - Cache/queue helper: Redis
 - UI: Streamlit
 
+## Python Version
+
+- Use Python `3.13` (project pinned via `.python-version`).
+- Python 3.14 may trigger source builds for some deps (for example `pydantic-core`) and fail.
+
 ## Project Layout
 
 - `backend/` API service and core logic
@@ -48,8 +53,9 @@ Copy-Item .env.example .env
 4. Run backend:
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\activate
+python -m pip install -U pip setuptools wheel
 pip install -r backend/requirements.txt
 uvicorn app.main:app --reload --app-dir backend
 ```
